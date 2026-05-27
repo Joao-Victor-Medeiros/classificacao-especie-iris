@@ -1,4 +1,7 @@
 library(nnet)
+library(caret)
+
+confusionMatrix(nn_confusion_matrix)
 
 # For nnet, it's often easier if the target is numerically encoded (1, 2, 3) or one-hot encoded.
 # However, nnet can also handle factors directly for classification.
