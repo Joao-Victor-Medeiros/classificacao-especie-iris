@@ -4,7 +4,7 @@ library(rpart.plot)
 # Train the Decision Tree model
 decision_tree_model <- rpart(Species ~ ., data = train_data, method = "class")
 
-# Display the tree structure (optional)
+# Display the tree structure
 print(decision_tree_model)
 
 # Plot the decision tree

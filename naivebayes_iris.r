@@ -30,3 +30,24 @@ test_data <- subset(iris, split == FALSE)
 
 print(paste("Training data size:", nrow(train_data)))
 print(paste("Testing data size:", nrow(test_data)))
+
+# -------------------------------------------------------------------------
+# Naive Bayes - Treinamento
+# -------------------------------------------------------------------------
+nb_model <- naiveBayes(Species ~ ., data = train_data)
+print(nb_model)
+
+# Previsoes
+nb_predictions <- predict(nb_model, newdata = test_data)
+
+# Avaliacao
+nb_accuracy <- sum(nb_predictions == test_data$Species) / length(nb_predictions)
+print(paste("Naive Bayes Accuracy:", round(nb_accuracy, 4)))
+
+print("Naive Bayes Confusion Matrix:")
+nb_confusion_matrix <- table(Actual = test_data$Species, Predicted = nb_predictions)
+print(nb_confusion_matrix)
+
+print("Naive Bayes Metrics (Precision, Recall, F1):")
+nb_metrics <- confusionMatrix(nb_predictions, test_data$Species)
+print(nb_metrics)

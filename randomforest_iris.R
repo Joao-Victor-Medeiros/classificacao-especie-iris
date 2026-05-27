@@ -3,7 +3,7 @@
 # Dataset: Iris
 # -------------------------------------------------------------------------
 
-# 1. CARREGAMENTO DAS BIBLIOTECAS (Agora vai funcionar!)
+# 1. CARREGAMENTO DAS BIBLIOTECAS
 library(randomForest)
 library(caret)
 library(caTools)
